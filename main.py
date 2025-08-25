@@ -1,0 +1,72 @@
+from core.nlp import parse_intent
+from core.dispatcher import handle_request
+import sys
+import os
+import boto3
+
+def print_welcome():
+    print("\n" + "="*80)
+    print("🤖 AI Cloud Assistant (Multi-Cloud CLI) v2.1")
+    print("="*80)
+    print("\n📋 Features:")
+    print("   • Create, list, and delete virtual machines across multiple clouds")
+    print("   • Create VPCs with public and private subnets")
+    print("   • Estimate costs for running virtual machines")
+    print("   • Support for AWS (fully implemented)")
+    print("   • Support for Azure and GCP (coming soon)")
+    print("   • Interactive resource selection with confirmation dialogs")
+    print("   • Natural language commands")
+    print("\n🌐 Supported Cloud Providers:")
+    print("   • AWS (Amazon Web Services)")
+    print("   • Azure (Microsoft Azure) - In Development")
+    print("   • GCP (Google Cloud Platform) - In Development")
+    print("\n💡 Example Commands:")
+    print("   • Create VMs:")
+    print("     - 'create 2 vm in aws us-east-1 windows'")
+    print("     - 'launch 3 ubuntu instances in aws'")
+    print("     - 'deploy t3.micro instance in aws'")
+    print("   • Create VPCs:")
+    print("     - 'create vpc in aws us-east-1 with 2 azs 2 private 1 public'")
+    print("     - 'launch vpc with 3 availability zones and 2 subnets each'")
+    print("   • List VMs:")
+    print("     - 'list all vm in aws'")
+    print("     - 'show running instances in aws'")
+    print("     - 'get stopped vms in aws us-west-2'")
+    print("   • Delete VMs:")
+    print("     - 'delete vm in aws'")
+    print("     - 'terminate instance in aws'")
+    print("   • Estimate Costs:")
+    print("     - 'estimate cost for t3.large in aws us-east-1 for 24 hours'")
+    print("     - 'price of 2 ubuntu instances in aws'")
+    print("     - 'cost estimation for windows vm in aws'")
+    print("\n🚀 Quick Start:")
+    print("   1. Try: 'create vpc in aws us-east-1 with 2 azs 2 private 1 public'")
+    print("   2. Then: 'create 1 vm in aws us-east-1 ubuntu'")
+    print("   3. Finally: 'list all vm in aws'")
+    print("\n⚙️  Configuration Status:")
+    print("   • AWS: ✅ Configured")
+    print("   • Azure: ⚠️  Credentials not configured")
+    print("   • GCP: ⚠️  Credentials not configured")
+    print("\n🔍 System Information:")
+    print(f"   • Python Version: {sys.version.split()[0]}")
+    print(f"   • Boto3 Version: {boto3.__version__}")
+    print(f"   • Working Directory: {os.getcwd()}")
+    print("\n🔧 Tips:")
+    print("   • You can specify region, OS, instance type in your commands")
+    print("   • For multiple VMs, specify the count (e.g., 'create 3 vm')")
+    print("   • For VPCs, specify AZ count, private/public subnet counts")
+    print("   • Type 'exit' or 'quit' to exit the assistant")
+    print("\n" + "="*80 + "\n")
+
+print_welcome()
+
+while True:
+    user_input = input("💬 You: ")
+    if user_input.lower() in ["exit", "quit"]:
+        print("\n👋 Thank you for using AI Cloud Assistant!")
+        print("   Have a great day! 🌟\n")
+        break
+
+    intent, params = parse_intent(user_input)
+    result = handle_request(intent, params)
+    print(result)
